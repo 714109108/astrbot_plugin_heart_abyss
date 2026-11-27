@@ -1,0 +1,8 @@
+name: astrbot_plugin_heart_abyss
+display_name: 鱼之窟
+desc: 给Agent装的一副身体坐标。将律动状态每轮对话前送进上下文，Agent实时做出反应。含潮汐周期、培育汐灵、汐灵养成。
+version: v0.9.0
+author: nanan
+repo: https://github.com/714109108/astrbot_plugin_heart_abyss
+views:
+  - depth

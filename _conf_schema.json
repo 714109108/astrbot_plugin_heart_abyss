@@ -1,0 +1,144 @@
+{
+  "enabled": {
+    "type": "bool",
+    "description": "总开关",
+    "hint": "关闭后不再把鱼之窟状态写进上下文、Agent不做共鸣反应；凝程冻结，不再推进，重新打开后从冻结处继续；汐灵系统不受本开关影响。",
+    "default": true
+  },
+  "inject_depth": {
+    "type": "bool",
+    "description": "每轮把沉深状态写进上下文",
+    "hint": "关闭后Agent不再对沉深做出反应。",
+    "default": true
+  },
+  "thrust_amp": {
+    "type": "int",
+    "description": "律动默认摆幅",
+    "hint": "以当前档为中心上下摆动的格数，1-60。",
+    "default": 30
+  },
+  "thrust_hz": {
+    "type": "float",
+    "description": "律动默认速度（Hz）",
+    "hint": "每秒一个来回算 1Hz，0.1-1.5。",
+    "default": 0.5
+  },
+  "auto_stop_min": {
+    "type": "int",
+    "description": "律动无人操作后自动停（分钟）",
+    "hint": "律动启动后无人操作会自动停下。\n持续运行超过当前时长后将自动停止。",
+    "default": 30
+  },
+  "speak_gap": {
+    "type": "float",
+    "description": "实时共鸣最小间隔（秒）",
+    "hint": "Agent实时回应状态的最小间隔时长，默认 2.4。",
+    "default": 2.4
+  },
+  "react_sec": {
+    "type": "int",
+    "description": "自动共鸣间隔（秒）",
+    "hint": "律动运行时，自动把状态写进上下文的间隔，3-300。",
+    "default": 10
+  },
+  "cycle_len": {
+    "type": "int",
+    "description": "潮汐周期默认长度（天）",
+    "hint": "没单独设过就按这个算一轮潮汐，21-35。",
+    "default": 28
+  },
+  "cycle_len_min": {
+    "type": "int",
+    "description": "潮汐周期长度下限（天）",
+    "default": 21
+  },
+  "cycle_len_max": {
+    "type": "int",
+    "description": "潮汐周期长度上限（天）",
+    "default": 35
+  },
+  "cycle_remind": {
+    "type": "bool",
+    "default": true,
+    "description": "潮汐记录里带阶段提醒（快到了/已经过了）",
+    "hint": "常态潮汐系统：有记录时每轮把天数、阶段、还剩几天写进上下文，没记录就不写。"
+  },
+  "pregnancy": {
+    "type": "bool",
+    "description": "允许凝生",
+    "hint": "关闭后不会再凝出汐灵，若已有凝程将不受此开关影响。",
+    "default": true
+  },
+  "preg_rate": {
+    "type": "float",
+    "description": "凝生概率倍率",
+    "hint": "1.0 是正常，0 永不凝成，2 是翻倍。",
+    "default": 1.0
+  },
+  "preg_hours_per_week": {
+    "type": "float",
+    "description": "每个凝期周对应现实小时",
+    "hint": "默认 24：一天算一周，四十天期满。改成 12 就两天算一周。",
+    "default": 24
+  },
+  "risk_base": {
+    "type": "float",
+    "description": "消散基础概率",
+    "hint": "律动摆幅超过阈值后，凝程散掉的基础概率。",
+    "default": 0.12
+  },
+  "risk_max": {
+    "type": "float",
+    "description": "消散概率上限",
+    "hint": "摆幅越大越接近当前数值，0-1。",
+    "default": 0.5
+  },
+  "fill_max": {
+    "type": "int",
+    "description": "倾入次数上限",
+    "hint": "一次鱼之窟最多滑进几股，1-6，默认 6。",
+    "default": 6
+  },
+  "ejac_keep_min": {
+    "type": "int",
+    "description": "星液留存时长（分钟）",
+    "hint": "星液的留存时间，避免长期占着状态，默认 30。",
+    "default": 30
+  },
+  "kid_life_days": {
+    "type": "int",
+    "description": "汐灵的寿命现实天数",
+    "hint": "汐灵从凝成到老去要走的现实天数，30-365，默认 365，调整数值不影响已凝成的汐灵。",
+    "default": 365
+  },
+  "kid_cooldown": {
+    "type": "int",
+    "description": "汐灵事件最小重复天数",
+    "hint": "同一条事件在这几天内不会再抽到，0-90，默认 30。填 0 就是允许重复。",
+    "default": 30
+  },
+  "kid_recent": {
+    "type": "int",
+    "description": "汐灵资料页事件显示条数",
+    "hint": "卡片上显示最近几条，1-10，默认 3。",
+    "default": 3
+  },
+  "kid_page": {
+    "type": "int",
+    "description": "“看这一生”事件单次加载条数",
+    "hint": "点击“再看一页”加载的汐灵事件条目数量，20-200，默认 80。",
+    "default": 80
+  },
+  "kid_inject": {
+    "type": "bool",
+    "description": "汐灵当天事件是否写进上下文",
+    "hint": "开启后汐灵当天事件自动写进上下文，Agent将得知今日动态。",
+    "default": true
+  },
+  "kid_manual": {
+    "type": "bool",
+    "description": "手动添加汐灵",
+    "hint": "关闭后汐灵只能通过凝生出现，资料页不再显示“先添一个”。",
+    "default": true
+  }
+}
