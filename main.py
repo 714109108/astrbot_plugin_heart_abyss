@@ -936,7 +936,7 @@ class WombDepth(Star):
     @staticmethod
     def _fertility(day: int) -> tuple:
         if day <= 5:
-            return 0.02, "经期", "几乎不会中"
+            return 0.02, "潮汐", "几乎不会中"
         if day <= 8:
             return 0.05, "经后", "机会很小"
         if day <= 12:

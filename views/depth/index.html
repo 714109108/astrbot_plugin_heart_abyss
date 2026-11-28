@@ -407,6 +407,11 @@ input[type=number],input[type=text]{background:rgba(8,12,26,.9);color:#cfe0ff;
     <div id="desc">0 是表层，100 是束点</div>
     <div class="fillbar" id="fillbar"><span class="lbl2">倾入</span><span class="cnt" id="fillcnt">0/6</span></div>
 
+    <div class="statbar" id="statbar">
+      <span class="sitem" id="cycitem">周期未记录</span>
+      <span class="sitem" id="pregitem" style="display:none"></span>
+    </div>
+
     <div class="ctrl">
       <div class="presets" id="presets"></div>
 
@@ -571,6 +576,26 @@ function applyStatus(d) {
   if (th.hz) { $("hz").value = Math.round(th.hz * 100); $("hzv").textContent = Number(th.hz).toFixed(2); }
   if (d.ejac && d.ejac.value !== null && d.ejac.value !== undefined) showEjac(d.ejac.value, false);
   if (d.fill) paintFill(d.fill.count);
+  const cyc = d.cycle, ci = $("cycitem");
+  if (ci) {
+    ci.textContent = cyc ? `周期第 ${cyc.day} 天 · ${cyc.phase}` : "＋ 添加潮汐起始日期";
+    ci.classList.toggle("hot", !!cyc && cyc.phase === "排卵期");
+    ci.title = cyc && cyc.note ? cyc.note : "点一下记上次潮汐第一天";
+    ci.style.cursor = "pointer";
+    ci.onclick = (e) => {
+      e.stopPropagation();
+      const box = $("cycbox"), inp = $("cycdate");
+      if (!box || !inp) return;
+      const now = new Date();
+      inp.value = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      box.style.display = "block";
+    };
+  }
+  const pi = $("pregitem"), pg = d.preg;
+  if (pi) {
+    if (pg && pg.day) { pi.style.display = ""; pi.textContent = `孕 ${pg.day} 天 · ${pg.stage || ""}`; pi.title = pg.note || ""; }
+    else pi.style.display = "none";
+  }
   if (d.react) {
     $("reacton").checked = !!d.react.on;
     if (document.activeElement !== $("reactsec")) $("reactsec").value = d.react.sec;
@@ -1153,6 +1178,41 @@ const PV = (() => {
   window.__pvRefresh = () => PV.refresh();
 })();
 $("pregback").onclick = e => { e.preventDefault(); PV.close(); };
+</script>
+
+<div id="cycbox" style="display:none;position:fixed;inset:0;z-index:1200;background:rgba(4,6,16,.68)">
+  <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% - 64px);max-width:320px;box-sizing:border-box;background:#0c1126;border:1px solid #1c2854;border-radius:16px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.65)">
+    <div style="font-size:13px;color:#a8d8ff;letter-spacing:.06em;margin-bottom:10px">上次潮汐第一天</div>
+    <input id="cycdate" type="date" style="width:100%;box-sizing:border-box;font-size:15px;padding:8px 9px;border:1px solid #1c2854;border-radius:9px;color:#dbe2f4;background:#070a18;color-scheme:dark">
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button id="cycok" style="flex:1;font-size:13px;padding:8px 0;border:none;border-radius:9px;background:#6295e9;color:#fff">记上</button>
+      <button id="cyccancel" style="flex:1;font-size:13px;padding:8px 0;border:1px solid #1c2854;border-radius:9px;background:#0a0c1d;color:#95b1eb">算了</button>
+    </div>
+    <div id="cycclr" style="text-align:center;font-size:12px;color:#ff9d86;margin-top:10px">清掉这条记录</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function ready(fn){ if(document.readyState!=="loading") fn(); else document.addEventListener("DOMContentLoaded", fn); }
+  ready(function(){
+    var box=document.getElementById("cycbox"), inp=document.getElementById("cycdate");
+    if(!box) return;
+    function close(){ box.style.display="none"; }
+    async function post(body){
+      try{
+        const d = await api("/cycle","POST",body);
+        if(d && d.status==="error"){ $("status").textContent = d.message || "没记住"; return; }
+        applyStatus(d);
+        close();
+      }catch(err){ $("status").textContent = "没记住：" + (err.message||err); }
+    }
+    document.getElementById("cycok").onclick=function(){ post({start:(inp.value||"").trim()}); };
+    document.getElementById("cyccancel").onclick=close;
+    document.getElementById("cycclr").onclick=function(){ post({clear:true}); };
+    box.addEventListener("click",function(e){ if(e.target===box) close(); });
+  });
+})();
 </script>
 </body>
 </html>
