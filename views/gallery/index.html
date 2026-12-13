@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<!-- 先把底色画上：WebView 在第一帧之前没有 html 背景，会露一下黑底 -->
+<style id="boot-bg">html{background:#05050d}body{margin:0;background:#05050d}</style>
+<title>鱼之窟 · 图库</title>
+<script src="/api/plugin/page/bridge-sdk.js"></script>
+<style>
+  :root{--line:#1c2854;--bg:#05050d;--card:#0a0c1d;--txt:#dbe2f4;--dim:#93a8d6;--pink:#6295e9;}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{margin:0;padding:14px 12px 26px;color:var(--txt);background:radial-gradient(900px 520px at 50% -10%,#0c1332 0%,var(--bg) 60%);min-height:100vh;
+       font-family:-apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;}
+  .wrap{max-width:620px;margin:0 auto;}
+  .topbar{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+  h1{font-size:14px;font-weight:600;letter-spacing:.12em;color:var(--dim);margin:0;flex:1;}
+  .tabs{display:flex;gap:8px;margin:0 0 10px;}
+  .tab{flex:1;padding:9px 0;text-align:center;border-radius:12px;border:1px solid var(--line);
+       background:rgba(149,177,235,.06);color:var(--dim);font-size:13px;}
+  .tab.on{background:rgba(255,157,134,.12);border-color:rgba(255,157,134,.55);color:#ff9d86;}
+  .slots{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;scrollbar-width:none;}
+  .slots::-webkit-scrollbar{display:none;}
+  .slot{flex:0 0 auto;padding:7px 11px;border-radius:10px;border:1px solid var(--line);
+        background:rgba(149,177,235,.05);color:var(--dim);font-size:12px;white-space:nowrap;}
+  .slot.on{background:rgba(255,157,134,.14);border-color:rgba(255,157,134,.55);color:#ffb9a0;}
+  .bar{display:flex;gap:8px;align-items:center;margin-bottom:12px;}
+  .btn{padding:9px 14px;border-radius:11px;border:1px solid rgba(98,149,233,.55);
+       background:rgba(98,149,233,.16);color:#dfeaff;font-size:13px;}
+  .btn:active{background:rgba(255,157,134,.10);border-color:rgba(255,157,134,.55);color:#ff9d86;}
+  /* 点击态统一橙：体位按钮那一下，整套搬过来 */
+  .tab:active,.slot:active,.btn:active,.cell:active{border-color:rgba(255,157,134,.55);background:rgba(255,157,134,.10);color:#ff9d86;
+   box-shadow:0 0 16px rgba(255,157,134,.28),inset 0 0 12px rgba(255,157,134,.14);transform:scale(.97);}
+  .cell:active{background:#0d1124;box-shadow:inset 0 0 0 1px rgba(255,157,134,.55),0 0 18px rgba(255,157,134,.3);}
+  .hint{font-size:11px;color:#6f83b5;line-height:1.6;}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .cell{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#0d1124;border:1px solid var(--line);}
+  .cell img{width:100%;height:100%;object-fit:cover;display:block;}
+  .cell .src{position:absolute;left:5px;top:5px;font-size:10px;padding:2px 5px;border-radius:6px;
+             background:rgba(0,0,0,.55);color:#9fb6e8;}
+  .cell .src.b{color:#8fe0b0;}
+  .cell .del{position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+             background:rgba(10,5,15,.62);}
+  .cell.show .del{display:flex;}
+  .cell .del span{padding:7px 14px;border-radius:10px;background:rgba(224,80,80,.85);color:#fff;font-size:12px;}
+  .empty{padding:30px 0;text-align:center;color:#5f7099;font-size:12px;}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:rgba(20,26,50,.96);
+         border:1px solid var(--line);color:#dfe8ff;font-size:12px;padding:8px 14px;border-radius:12px;
+         opacity:0;transition:opacity .2s;pointer-events:none;z-index:9;}
+  .toast.on{opacity:1;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><h1>鱼之窟 · 图库</h1>
+    <a id="backlink" href="#" style="font-size:12px;color:#93a8d6;text-decoration:none;border:1px solid #1c2854;padding:5px 10px;border-radius:9px;background:rgba(149,177,235,.06)">面板</a>
+  </div>
+  <script>
+    (function(){
+      var a=document.getElementById("backlink");
+      var p=location.pathname.replace("/views/gallery/","/views/depth/");
+      if(p!==location.pathname){ a.href=p+location.search; } else { a.style.display="none"; }
+    })();
+  </script>
+
+  <div class="tabs">
+    <div class="tab on" data-tab="pump">抽插</div>
+    <div class="tab" data-tab="ejac">射精</div>
+  </div>
+
+  <div class="slots" id="slots"></div>
+
+  <div class="bar">
+    <button class="btn" id="pick">＋ 添加图片</button>
+    <input type="file" id="file" accept="image/*" multiple hidden />
+    <span class="hint" id="stat"></span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>这一档还没有图</div>
+  <div class="hint" style="margin-top:12px">长按缩略图可以删除。内置图删掉就不会再回来了。</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const SLOTS = {
+  pump: [["d0","深度 0"],["d1_10","1–10"],["d11_35","11–35"],["d36_65","36–65"],["d66_80","66–80"],["d81_120","81–120"]],
+  ejac: [["ejac","射精"]]
+};
+let tab = "pump", slot = "d0", cache = {};
+
+function $(id){ return document.getElementById(id); }
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove("on"), 1800);
+}
+async function api(ep, method, body, params){
+  const view = window.AstrBotPluginView || window.AstrBotPluginPage;
+  if (!view) throw new Error("面板桥没加载，刷新一下");
+  await view.ready();
+  const d = method === "POST" ? await view.apiPost(ep, body || {}) : await view.apiGet(ep, params || {});
+  return d && d.data !== undefined ? d.data : d;
+}
+
+function buildSlots(){
+  const box = $("slots"); box.innerHTML = "";
+  SLOTS[tab].forEach(([k, label]) => {
+    const b = document.createElement("div");
+    b.className = "slot" + (k === slot ? " on" : "");
+    b.textContent = label;
+    b.onclick = () => { slot = k; buildSlots(); load(); };
+    box.appendChild(b);
+  });
+}
+
+async function load(){
+  $("grid").innerHTML = "";
+  try {
+    const d = await api("/gallery/list");
+    const info = (d.slots || {})[slot] || {items: [], count: 0};
+    const all = d.total || 0;
+    $("stat").textContent = `这一档 ${info.count} 张 · 全库 ${all} 张`;
+    if (!info.items.length){ $("empty").hidden = false; return; }
+    $("empty").hidden = true;
+    info.items.forEach((it, idx) => gridCell(it, idx));
+  } catch (e) {
+    toast("读取失败：" + e.message);
+  }
+}
+
+function gridCell(it, idx){
+  const cell = document.createElement("div");
+  cell.className = "cell";
+  const img = document.createElement("img");
+  img.loading = "lazy";
+  img.alt = it.file;
+  cell.appendChild(img);
+  const tag = document.createElement("div");
+  tag.className = "src" + (it.src === "builtin" ? " b" : "");
+  tag.textContent = it.src === "builtin" ? "内置" : "自加";
+  cell.appendChild(tag);
+  const del = document.createElement("div");
+  del.className = "del";
+  const btn = document.createElement("span");
+  btn.textContent = "删除";
+  del.appendChild(btn);
+  cell.appendChild(del);
+
+  btn.onclick = async (ev) => {
+    ev.stopPropagation();
+    cell.classList.remove("show");
+    try {
+      await api("/gallery/delete", "POST", {slot, file: it.file});
+      toast("删掉了");
+      load();
+    } catch (e) { toast("删不掉：" + e.message); }
+  };
+
+  let timer = null;
+  const start = () => { timer = setTimeout(() => cell.classList.add("show"), 480); };
+  const stop = () => { clearTimeout(timer); };
+  cell.addEventListener("touchstart", start, {passive: true});
+  cell.addEventListener("touchend", stop);
+  cell.addEventListener("touchmove", stop, {passive: true});
+  cell.addEventListener("mousedown", start);
+  cell.addEventListener("mouseup", stop);
+  cell.addEventListener("mouseleave", stop);
+  cell.addEventListener("click", () => cell.classList.remove("show"));
+
+  setTimeout(async () => {
+    try {
+      const d = await api("/gallery/thumb", "GET", null, {slot, file: it.file});
+      if (d && d.data) img.src = d.data;
+    } catch (e) { /* 单张失败不影响别的 */ }
+  }, 60 * idx);
+  $("grid").appendChild(cell);
+}
+
+async function shrink(file){
+  let bmp;
+  try { bmp = await createImageBitmap(file, {imageOrientation: "from-image"}); }
+  catch (e) { bmp = await createImageBitmap(file); }
+  const max = 1600;
+  const s = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const c = document.createElement("canvas");
+  c.width = Math.max(1, Math.round(bmp.width * s));
+  c.height = Math.max(1, Math.round(bmp.height * s));
+  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", 0.92);
+}
+
+$("pick").onclick = () => $("file").click();
+$("file").onchange = async (ev) => {
+  const files = Array.from(ev.target.files || []);
+  ev.target.value = "";
+  if (!files.length) return;
+  toast(`处理中… ${files.length} 张`);
+  let added = 0, skipped = 0, failed = 0;
+  for (let i = 0; i < files.length; i += 5){
+    const batch = files.slice(i, i + 5);
+    const images = [];
+    for (const f of batch){
+      try { images.push({name: f.name, data: await shrink(f)}); }
+      catch (e) { failed++; }
+    }
+    if (!images.length) continue;
+    try {
+      const r = await api("/gallery/add", "POST", {slot, images});
+      added += r.added || 0; skipped += r.skipped || 0;
+      failed += (r.failed || []).length;
+    } catch (e) { failed += images.length; }
+  }
+  toast(`加了 ${added} 张${skipped ? `，重复 ${skipped}` : ""}${failed ? `，失败 ${failed}` : ""}`);
+  load();
+};
+
+document.querySelectorAll(".tab").forEach(el => {
+  el.onclick = () => {
+    document.querySelectorAll(".tab").forEach(x => x.classList.remove("on"));
+    el.classList.add("on");
+    tab = el.dataset.tab;
+    slot = SLOTS[tab][0][0];
+    buildSlots(); load();
+  };
+});
+
+buildSlots();
+load();
+</script>
+
+<!-- 徽章解锁通知：屏幕正上方，跟底部胶囊一个风格，一条停 10 秒 -->
+<div id="fishUnlock"></div>
+<style>
+#fishUnlock{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);
+  z-index:9999;pointer-events:none;width:min(88vw,340px)}
+#fishUnlock .fu-card{display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:14px;
+  background:linear-gradient(180deg,rgba(26,42,70,.92),rgba(11,19,33,.94));
+  border:1px solid rgba(126,172,255,.46);
+  box-shadow:0 14px 40px rgba(0,0,0,.55), 0 0 24px rgba(96,150,255,.26),
+    inset 0 1px 0 rgba(255,255,255,.12), inset 0 -1px 0 rgba(0,0,0,.35);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  opacity:0;transform:translateY(-160%);
+  transition:opacity .22s ease, transform .5s cubic-bezier(.3,1.45,.4,1)}
+#fishUnlock.on .fu-card{opacity:1;transform:translateY(0)}
+/* 收回去的时候快一点、不带回弹 */
+#fishUnlock:not(.on) .fu-card{transition:opacity .16s linear, transform .26s cubic-bezier(.42,0,1,1)}
+#fishUnlock .fu-dot{width:11px;height:11px;border-radius:50%;flex:0 0 auto;
+  background:radial-gradient(circle at 34% 28%,var(--f2),var(--f1) 55%,rgba(0,0,0,.45));
+  box-shadow:0 0 10px var(--f1)}
+#fishUnlock .fu-t{font-size:12px;color:#e8f0fc;letter-spacing:.4px}
+#fishUnlock .fu-t em{font-style:normal;font-size:10.5px;color:var(--f2);margin-left:7px}
+#fishUnlock .fu-s{font-size:10.5px;color:#9db2d6;margin-top:3px;letter-spacing:.2px}
+</style>
+<script>
+(function(){
+  var box = document.getElementById('fishUnlock');
+  if (!box) return;
+  var COL = {'铜':'#c98b5a,#e9bd92', '银':'#c3cede,#eef3fb', '金':'#f0cf72,#ffeaa6'};
+  var q = [], busy = false;
+
+  function fApi(ep, method, body){
+    var v = window.AstrBotPluginView || window.AstrBotPluginPage;
+    if (!v || !v.ready) return Promise.reject(new Error('bridge'));
+    return Promise.resolve(v.ready()).then(function(){
+      return method === 'POST' ? v.apiPost(ep, body || {}) : v.apiGet(ep);
+    }).then(function(d){ return d && d.data !== undefined ? d.data : d; });
+  }
+
+  function show(it){
+    busy = true;
+    var c = (COL[it.color] || COL['铜']).split(',');
+    var unit = it.unit ? ' ' + it.unit : '';
+    box.innerHTML =
+      '<div class="fu-card" style="--f1:' + c[0] + ';--f2:' + c[1] + '">' +
+        '<i class="fu-dot"></i>' +
+        '<div><div class="fu-t">解锁成就 · ' + it.name + ' <em>' + it.color + '章</em></div>' +
+        '<div class="fu-s">' + it.desc + '（' + it.need + unit + '）</div></div>' +
+      '</div>';
+    // 先让浏览器把「收在上面」这一帧算出来，否则插入和加 class 同帧，动画会被合并掉
+    void box.offsetHeight;
+    box.classList.add('on');
+    setTimeout(function(){
+      box.classList.remove('on');
+      // 等它整个收上去再清，别清早了；600ms 兜底
+      var card = box.querySelector('.fu-card'), done = false;
+      function fin(){
+        if (done) return; done = true;
+        box.innerHTML = ''; busy = false; next();
+      }
+      if (card) card.addEventListener('transitionend', fin, {once: true});
+      setTimeout(fin, 600);
+    }, 10000);
+  }
+  function next(){ if (busy || !q.length) return; show(q.shift()); }
+
+  function pull(){
+    fApi('/badges/seen', 'GET').then(function(d){
+      var list = (d && d.queue) || [];
+      if (!list.length) return;
+      q = q.concat(list);
+      fApi('/badges/seen', 'POST', {act: 'notice'}).catch(function(){});
+      next();
+    }).catch(function(){});
+  }
+  setTimeout(pull, 1200);
+  setInterval(pull, 5000);
+})();
+</script>
+</body>
+</html>

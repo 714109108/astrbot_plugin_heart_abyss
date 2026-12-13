@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 1040" width="820" height="1040">
+<defs>
+  <radialGradient id="cav" cx="50%" cy="42%" r="60%">
+    <stop offset="0%" stop-color="#123a52" stop-opacity=".95"/>
+    <stop offset="100%" stop-color="#070c16" stop-opacity="1"/>
+  </radialGradient>
+  <linearGradient id="band" x1="1" y1="0" x2="0" y2="0">
+    <stop offset="0%" stop-color="#2c6b8a"/>
+    <stop offset="45%" stop-color="#3fa8cf"/>
+    <stop offset="100%" stop-color="#7fe4ff"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#a8f0ff" stop-opacity=".85"/>
+    <stop offset="55%" stop-color="#4fc8ee" stop-opacity=".35"/>
+    <stop offset="100%" stop-color="#2a7ea0" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="820" height="1040" fill="#060a14"/>
+<rect width="820" height="1040" fill="url(#cav)" opacity=".55"/>
+<text x="410.0" y="64" fill="#6f93c4" font-size="20" letter-spacing="6" text-anchor="middle" font-family="DejaVu Sans">口腔剖面 · 0–100</text>
+
+<!-- 喉口光晕 -->
+<circle cx="418" cy="452" r="118" fill="url(#glow)" opacity=".55"/>
+<circle cx="418" cy="452" r="70" fill="url(#glow)" opacity=".5"/>
+
+<!-- 通道分档（沿中线） -->
+<g stroke-linecap="round" fill="none">
+  <path d="M 672 336 L 632 331" stroke="#2c6b8a" stroke-width="34" opacity=".55"/>
+  <path d="M 628 331 L 548 323" stroke="#3f93b8" stroke-width="34" opacity=".6"/>
+  <path d="M 544 323 L 452 327" stroke="#4fb8dc" stroke-width="34" opacity=".65"/>
+  <path d="M 448 327 C 424 334, 412 352, 412 380 L 414 440" stroke="url(#band)" stroke-width="34" opacity=".75"/>
+</g>
+
+<!-- 上壁：唇-齿-硬腭-软腭-悬雍垂-咽后壁 -->
+<path d="M 716 300 C 700 286, 676 281, 660 290" fill="none" stroke="#8fdcff" stroke-width="4" stroke-linecap="round"/>
+<path d="M 660 290 L 618 292 C 560 268, 486 244, 434 240 C 414 238, 402 250, 400 268" fill="none" stroke="#8fdcff" stroke-width="4" stroke-linejoin="round"/>
+<path d="M 400 268 C 396 282, 396 292, 400 302" fill="none" stroke="#8fdcff" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="400" cy="308" r="6.5" fill="#8fdcff" opacity=".9"/>
+<path d="M 400 302 C 406 330, 412 366, 414 402" fill="none" stroke="#8fdcff" stroke-width="3.4" stroke-linecap="round"/>
+
+<!-- 下壁：下唇-下齿-舌面-舌根 -->
+<path d="M 716 372 C 700 386, 676 391, 660 382" fill="none" stroke="#8fdcff" stroke-width="4" stroke-linecap="round"/>
+<path d="M 660 382 L 620 378 C 578 372, 528 356, 476 348 C 442 343, 412 350, 398 372" fill="none" stroke="#8fdcff" stroke-width="4" stroke-linejoin="round"/>
+<path d="M 398 372 C 392 386, 392 398, 400 408" fill="none" stroke="#8fdcff" stroke-width="3.4" stroke-linecap="round"/>
+
+<!-- 牙 -->
+<rect x="618" y="290" width="44" height="19" rx="5" fill="none" stroke="#bfe9ff" stroke-width="3"/>
+<rect x="620" y="360" width="42" height="18" rx="5" fill="none" stroke="#bfe9ff" stroke-width="3"/>
+
+<!-- 会厌 -->
+<path d="M 400 408 C 414 416, 420 430, 414 442" fill="none" stroke="#a8e8ff" stroke-width="3.2" stroke-linecap="round"/>
+
+<!-- 喉口 -->
+<ellipse cx="418" cy="452" rx="27" ry="17" fill="none" stroke="#a8f2ff" stroke-width="3.6"/>
+<ellipse cx="418" cy="452" rx="13" ry="7.5" fill="#9beeff" opacity=".55"/>
+
+<!-- 气管 -->
+<path d="M 405 469 C 404 510, 408 560, 414 606" fill="none" stroke="#7fc9e6" stroke-width="3" opacity=".8"/>
+<path d="M 433 469 C 436 510, 434 560, 428 606" fill="none" stroke="#7fc9e6" stroke-width="3" opacity=".8"/>
+<g stroke="#5fa6c4" stroke-width="2" opacity=".5">
+  <path d="M 406 500 L 431 500"/><path d="M 407 524 L 432 524"/><path d="M 408 548 L 433 548"/><path d="M 409 572 L 432 572"/>
+</g>
+
+<!-- 咽后壁虚线 -->
+<path d="M 414 402 C 430 430, 436 470, 436 520" fill="none" stroke="#5f9dbb" stroke-width="1.6" stroke-dasharray="5 7" opacity=".6"/>
+
+<!-- 刻度 -->
+<g font-family="DejaVu Sans" font-size="17" fill="#7fb6d8">
+  <g stroke="#4d86a8" stroke-width="1.4" opacity=".8">
+    <path d="M 676 336 L 700 336"/><path d="M 632 331 L 656 306"/>
+    <path d="M 548 323 L 556 288"/><path d="M 452 327 L 444 292"/>
+    <path d="M 412 380 L 372 372"/><path d="M 414 440 L 366 448"/>
+  </g>
+  <text x="706" y="342">0</text>
+  <text x="662" y="300">10</text>
+  <text x="562" y="282">30</text>
+  <text x="450" y="286">60</text>
+  <text x="352" y="366">80</text>
+  <text x="340" y="454">100</text>
+</g>
+
+<!-- 分档中文 -->
+<g font-size="16" fill="#9fd6ef" font-family="DejaVu Sans">
+  <text x="700" y="252">含头</text>
+  <text x="600" y="252">半入</text>
+  <text x="486" y="234">吞到舌根</text>
+  <text x="356" y="424">深喉</text>
+</g>
+
+<!-- 标注 -->
+<g font-size="15" fill="#7fb8da" font-family="DejaVu Sans">
+  <text x="726" y="296">唇</text>
+  <text x="630" y="266">齿</text>
+  <text x="452" y="214">硬腭</text>
+  <text x="352" y="216">软腭</text>
+  <text x="342" y="330">悬雍垂</text>
+  <text x="486" y="392">舌背</text>
+  <text x="330" y="392">舌根</text>
+  <text x="440" y="404">咽后壁</text>
+  <text x="336" y="418">会厌</text>
+  <text x="286" y="492">喉口</text>
+</g>
+
+<text x="410.0" y="1000" fill="#4d6f96" font-size="15" letter-spacing="2" text-anchor="middle" font-family="DejaVu Sans">NANNAN · ORAL CAVITY</text>
+</svg>

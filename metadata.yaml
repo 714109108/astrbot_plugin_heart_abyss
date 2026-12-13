@@ -1,8 +1,11 @@
 name: astrbot_plugin_heart_abyss
 display_name: 鱼之窟
-desc: 给Agent装的一副身体坐标。将律动状态每轮对话前送进上下文，Agent实时做出反应。含潮汐周期、培育汐灵、汐灵养成。
-version: v0.9.1
+desc: 未成年人请在家长陪同下使用。给Agent装一套生育系统，将抽插状态每轮对话前注入上下文，Agent实时做出反应。含月经周期、受精怀孕、子嗣的一生系统。
+version: v0.11.5
 author: nanan
 repo: https://github.com/714109108/astrbot_plugin_heart_abyss
 views:
   - depth
+  - gallery
+  - zanniv
+  - zbadges

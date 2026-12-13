@@ -1,144 +1,366 @@
 {
   "enabled": {
     "type": "bool",
-    "description": "总开关",
-    "hint": "关闭后不再把鱼之窟状态写进上下文、Agent不做共鸣反应；凝程冻结，不再推进，重新打开后从冻结处继续；汐灵系统不受本开关影响。",
+    "description": "基础｜总开关",
+    "hint": "关闭后不再把鱼之窟状态写进上下文、Agent 不再对状态做出反应；孕程冻结，不再推进，重新打开后从冻结处继续；子嗣系统不受本开关影响。",
     "default": true
+  },
+  "owner_ids": {
+    "type": "string",
+    "default": "",
+    "description": "基础｜只算谁的水位",
+    "hint": "填 QQ 号，多个用逗号隔开。只有这些人说的话才涨水位；不填就按管理员算。"
+  },
+  "speak_provider": {
+    "type": "string",
+    "_special": "select_provider",
+    "description": "模型｜Agent做出实时反应的模型选择",
+    "hint": "Agent做出实时反应的内容将使用该选项内的模型生成。未选择将默认使用当前主要聊天模型。修改模型不影响主聊天框日常对话风格。",
+    "default": ""
+  },
+  "mood_judge_provider": {
+    "type": "string",
+    "_special": "select_provider",
+    "description": "模型｜情绪判分用的模型",
+    "hint": "判「这句话是热乎、冷淡还是平常」用的模型。留空就用当前主聊天模型，会跟主对话抢同一条通道，容易超时；建议选一个响应快的小模型。只影响判分，不影响聊天风格。",
+    "default": ""
   },
   "inject_depth": {
     "type": "bool",
-    "description": "每轮把沉深状态写进上下文",
-    "hint": "关闭后Agent不再对沉深做出反应。",
+    "description": "上下文｜每轮把深浅状态写进上下文，并让 Agent 自动回应",
+    "hint": "开启时：点面板或改深浅后，Agent 会自动发文字，整轮结束时按深浅配一张图。关闭后：不再把深浅写进上下文，点面板也不自动发文字、不自动配图，Agent 完全不对深浅做反应。图库、孕期、子嗣等其它系统照常。",
     "default": true
+  },
+  "group_profile_inject": {
+    "type": "bool",
+    "description": "上下文｜群友画像塞进上下文",
+    "hint": "打开后，群里有人来找你说话时，把这个人那句画像附加到系统提示末尾，让她认得出人。只在群聊生效，私聊不塞。默认关，怕占提示位就留着关。",
+    "default": false
+  },
+  "group_profile_inject_len": {
+    "type": "int",
+    "description": "上下文｜塞进上下文的画像字数上限",
+    "hint": "默认 160，字多了会占掉水位和许愿那些提示的位置，别开太大。范围 40 到 400。",
+    "default": 160
+  },
+  "group_profile_enable": {
+    "type": "bool",
+    "description": "画像｜群聊用户画像",
+    "hint": "打开后，群里谁找过你就记一笔（昵称、找过几次、最近几句话），只在群聊记。只记 @ 你、回你或者喊你的人；群友之间闲聊、只 @全体 都不记。私聊不碰。",
+    "default": false
+  },
+  "group_profile_provider": {
+    "type": "string",
+    "_special": "select_provider",
+    "description": "画像｜群聊画像生成用的模型",
+    "hint": "点「照他说的画一张」时用。留空就借情绪判分那个小模型，再没有就用主聊天模型。",
+    "default": ""
+  },
+  "group_profile_auto_provider": {
+    "type": "string",
+    "_special": "select_provider",
+    "description": "画像｜自动生成画像用的模型",
+    "hint": "自动画像单开一条，建议配最便宜最快的小模型。留空就按「画像生成模型 → 情绪判分模型 → 主聊天模型」的顺序退。",
+    "default": ""
+  },
+  "group_profile_auto": {
+    "type": "bool",
+    "description": "画像｜自动生成群友画像",
+    "hint": "打开后，这个人第 N 次来找你说话时后台画一张，之后每 M 次再刷，同一人 6 小时只画一次。失败静默，不打扰聊天。",
+    "default": true
+  },
+  "group_profile_auto_first": {
+    "type": "int",
+    "description": "画像｜第几次来找我就开始画",
+    "hint": "默认 3。太少会浪费模型调用，太多画像会滞后。",
+    "default": 3
+  },
+  "group_profile_auto_every": {
+    "type": "int",
+    "description": "画像｜之后每几次再刷一次",
+    "hint": "默认 10。这个人再找你 10 次话，画像会重新画一遍。",
+    "default": 10
+  },
+  "group_profile_keep": {
+    "type": "int",
+    "description": "画像｜每个群最多记多少人",
+    "hint": "按最近活跃留，超了就把最久没说话的挤掉。默认 200。",
+    "default": 200
   },
   "thrust_amp": {
     "type": "int",
-    "description": "律动默认摆幅",
-    "hint": "以当前档为中心上下摆动的格数，1-60。",
+    "description": "节奏｜抽插默认幅度",
+    "hint": "以当前深浅为中心往上往下摆动的幅度，1-60。",
     "default": 30
   },
   "thrust_hz": {
     "type": "float",
-    "description": "律动默认速度（Hz）",
-    "hint": "每秒一个来回算 1Hz，0.1-1.5。",
+    "description": "节奏｜抽插默认速度（Hz）",
+    "hint": "每秒插进去退出来一次算 1Hz，0.1-1.5。",
     "default": 0.5
   },
   "auto_stop_min": {
     "type": "int",
-    "description": "律动无人操作后自动停（分钟）",
-    "hint": "律动启动后无人操作会自动停下。\n持续运行超过当前时长后将自动停止。",
+    "description": "节奏｜抽插无人操作后自动停（分钟）",
+    "hint": "抽插启动后无人操作会自动停下。\n持续运行超过当前时长后将自动停止。",
     "default": 30
   },
   "speak_gap": {
     "type": "float",
-    "description": "实时共鸣最小间隔（秒）",
+    "description": "节奏｜实时反应最小间隔（秒）",
     "hint": "Agent实时回应状态的最小间隔时长，默认 2.4。",
     "default": 2.4
   },
   "react_sec": {
     "type": "int",
-    "description": "自动共鸣间隔（秒）",
-    "hint": "律动运行时，自动把状态写进上下文的间隔，3-300。",
+    "description": "节奏｜自动写状态间隔（秒）",
+    "hint": "抽插运行时，自动把状态写进上下文的间隔，3-300。改这里会覆盖面板上手动填的秒数。",
     "default": 10
   },
   "cycle_len": {
     "type": "int",
-    "description": "潮汐周期默认长度（天）",
-    "hint": "没单独设过就按这个算一轮潮汐，21-35。",
+    "description": "周期｜月经周期默认长度（天）",
+    "hint": "没单独设过就按这个算一轮月经，21-35。",
     "default": 28
   },
   "cycle_len_min": {
     "type": "int",
-    "description": "潮汐周期长度下限（天）",
-    "default": 21
+    "description": "周期｜月经周期长度下限（天）",
+    "default": 21,
+    "hint": "「周期长度」会被夹在这个下限和上限之间，改这俩等于改周期的合法区间。"
   },
   "cycle_len_max": {
     "type": "int",
-    "description": "潮汐周期长度上限（天）",
-    "default": 35
+    "description": "周期｜月经周期长度上限（天）",
+    "default": 35,
+    "hint": "上限，和下面的下限一起夹取周期长度。"
   },
   "cycle_remind": {
     "type": "bool",
     "default": true,
-    "description": "潮汐记录里带阶段提醒（快到了/已经过了）",
-    "hint": "常态潮汐系统：有记录时每轮把天数、阶段、还剩几天写进上下文，没记录就不写。"
+    "description": "周期｜月经记录里带阶段提醒（快到了/已经过了）",
+    "hint": "常态月经系统：有记录时每轮把天数、阶段、还剩几天写进上下文，没记录就不写。"
   },
   "pregnancy": {
     "type": "bool",
-    "description": "允许凝生",
-    "hint": "关闭后不会再凝出汐灵，若已有凝程将不受此开关影响。",
+    "description": "受孕｜允许受孕",
+    "hint": "关闭后不会再怀上子嗣，若已有孕程将不受此开关影响。",
     "default": true
   },
   "preg_rate": {
     "type": "float",
-    "description": "凝生概率倍率",
-    "hint": "1.0 是正常，0 永不凝成，2 是翻倍。",
+    "description": "受孕｜受孕概率倍率",
+    "hint": "1.0 是正常，0 永不怀上，2 是翻倍。",
     "default": 1.0
   },
   "preg_hours_per_week": {
     "type": "float",
-    "description": "每个凝期周对应现实小时",
-    "hint": "默认 24：一天算一周，四十天期满。改成 12 就两天算一周。",
+    "description": "受孕｜每个孕期周对应现实小时",
+    "hint": "默认 24：一天算一周，四十天足月。改成 12 就两天算一周。",
     "default": 24
   },
   "risk_base": {
     "type": "float",
-    "description": "消散基础概率",
-    "hint": "律动摆幅超过阈值后，凝程散掉的基础概率。",
+    "description": "受孕｜流产基础概率",
+    "hint": "抽插幅度超过阈值后，孕程流产的基础概率。",
     "default": 0.12
   },
   "risk_max": {
     "type": "float",
-    "description": "消散概率上限",
-    "hint": "摆幅越大越接近当前数值，0-1。",
+    "description": "受孕｜流产概率上限",
+    "hint": "幅度越大越接近当前数值，0-1。",
     "default": 0.5
   },
   "fill_max": {
     "type": "int",
-    "description": "倾入次数上限",
-    "hint": "一次鱼之窟最多滑进几股，1-6，默认 6。",
+    "description": "受孕｜射精次数上限",
+    "hint": "一次最多射进几股，1-6，默认 6。",
     "default": 6
   },
   "ejac_keep_min": {
     "type": "int",
-    "description": "星液留存时长（分钟）",
-    "hint": "星液的留存时间，避免长期占着状态，默认 30。",
+    "description": "受孕｜精液留存时长（分钟）",
+    "hint": "精液的留存时间，避免长期占着状态，默认 30。",
     "default": 30
   },
   "kid_life_days": {
     "type": "int",
-    "description": "汐灵的寿命现实天数",
-    "hint": "汐灵从凝成到老去要走的现实天数，30-365，默认 365，调整数值不影响已凝成的汐灵。",
+    "description": "子嗣｜子嗣的寿命现实天数",
+    "hint": "子嗣从怀上到老去要走的现实天数，30-365，默认 365，调整数值不影响已怀上的子嗣。",
     "default": 365
   },
   "kid_cooldown": {
     "type": "int",
-    "description": "汐灵事件最小重复天数",
+    "description": "子嗣｜子嗣事件最小重复天数",
     "hint": "同一条事件在这几天内不会再抽到，0-90，默认 30。填 0 就是允许重复。",
     "default": 30
   },
+  "kid_manual": {
+    "type": "bool",
+    "description": "子嗣｜手动添加子嗣",
+    "hint": "关闭后子嗣只能通过受孕出现，资料页不再显示“先添一个”。",
+    "default": true
+  },
+  "kid_talk": {
+    "type": "bool",
+    "description": "子嗣｜孩子会说话以后自己冒一句",
+    "hint": "到幼儿园以后，隔几小时会在聊天里自己说一句，你顺着接就行；不会替代当天记录",
+    "default": true
+  },
+  "kid_talk_hours": {
+    "type": "float",
+    "description": "子嗣｜孩子自己说话的间隔小时",
+    "hint": "默认 6 小时，太小会吵；设 0 也不报错，只会每轮都说",
+    "default": 6.0
+  },
+  "kid_offspring": {
+    "type": "bool",
+    "description": "子嗣｜孩子到成家阶段自动生下一代",
+    "hint": "到「成家立业」以后每个孩子只会添一个孩子，名字从内置中性名里挑，撞名自动顺延；不想要就关掉",
+    "default": true
+  },
+  "kid_gen_max": {
+    "type": "int",
+    "description": "子嗣｜家谱最多几代",
+    "hint": "默认 2 代（孩子、孙辈），到顶就不再往下添；调大可以到玄孙",
+    "default": 2
+  },
+  "kid_mem": {
+    "type": "bool",
+    "description": "子嗣｜里程碑和生日写进长期记忆",
+    "hint": "只写里程碑、生日这类大事，一天一条的日常小事不写，免得把记忆撑爆；需要有从绫插件在跑，没装就静默跳过",
+    "default": true
+  },
   "kid_recent": {
     "type": "int",
-    "description": "汐灵资料页事件显示条数",
+    "description": "子嗣｜子嗣资料页事件显示条数",
     "hint": "卡片上显示最近几条，1-10，默认 3。",
     "default": 3
   },
   "kid_page": {
     "type": "int",
-    "description": "“看这一生”事件单次加载条数",
-    "hint": "点击“再看一页”加载的汐灵事件条目数量，20-200，默认 80。",
+    "description": "子嗣｜“看这一生”事件单次加载条数",
+    "hint": "点击“再看一页”加载的子嗣事件条目数量，20-200，默认 80。",
     "default": 80
+  },
+  "kid_ai": {
+    "type": "bool",
+    "description": "子嗣｜子嗣事件由模型续写",
+    "hint": "开着：每天一条由模型按前面的记录写，有自己的连续性；关掉：还从固定池子里抽。模型连不上时自动退回池子。",
+    "default": true
   },
   "kid_inject": {
     "type": "bool",
-    "description": "汐灵当天事件是否写进上下文",
-    "hint": "开启后汐灵当天事件自动写进上下文，Agent将得知今日动态。",
+    "description": "子嗣｜子嗣当天事件是否写进上下文",
+    "hint": "开启后子嗣当天事件自动写进上下文，Agent将得知今日动态。",
     "default": true
   },
-  "kid_manual": {
+  "kid_father_name": {
+    "type": "string",
+    "description": "子嗣｜孩子父亲的名字（续写用）",
+    "hint": "填了就按这个名字写，留空就只称「爸爸」不起名字；只影响以后续写的记录",
+    "default": ""
+  },
+  "kid_mother_name": {
+    "type": "string",
+    "description": "子嗣｜孩子母亲的名字（续写用）",
+    "hint": "同上，留空只称「妈妈」；名字填错会在校验时被拦下来重写",
+    "default": ""
+  },
+  "kid_father_avatar": {
+    "type": "string",
+    "description": "子嗣｜家谱里父亲的头像",
+    "hint": "填图床/网络地址就以 http 开头；填本地文件名就放在 views/depth/ 下。留空用默认图，加载不出来会退回名字首字",
+    "default": ""
+  },
+  "kid_mother_avatar": {
+    "type": "string",
+    "description": "子嗣｜家谱里母亲的头像",
+    "hint": "同上，留空用默认图",
+    "default": ""
+  },
+  "img_enabled": {
     "type": "bool",
-    "description": "手动添加汐灵",
-    "hint": "关闭后汐灵只能通过凝生出现，资料页不再显示“先添一个”。",
+    "description": "配图｜回复时附一张图",
+    "hint": "默认打开。设过深度之后，按当前深度配图；没设过不发。",
     "default": true
+  },
+  "img_prob": {
+    "type": "int",
+    "description": "配图｜每轮带图概率（%）",
+    "hint": "100 就是每轮都带，50 是一半。默认 100。",
+    "default": 100
+  },
+  "img_cooldown": {
+    "type": "int",
+    "description": "配图｜两次带图最小间隔（秒）",
+    "hint": "默认 2 秒。0 表示不限。别再按分钟算了。",
+    "default": 2
+  },
+  "img_max": {
+    "type": "int",
+    "description": "配图｜一次最多几张",
+    "hint": "1-3。默认 1。",
+    "default": 1
+  },
+  "img_compress_size": {
+    "type": "int",
+    "description": "配图｜上传压缩长边（像素）",
+    "hint": "默认 1024。压得越小图越省，清晰度也越低。",
+    "default": 1024
+  },
+  "img_compress_quality": {
+    "type": "int",
+    "description": "配图｜上传压缩质量（JPEG）",
+    "hint": "默认 80。40-95，越低越模糊。",
+    "default": 80
+  },
+  "boot_anim": {
+    "type": "bool",
+    "description": "面板｜进入面板时播开机动画",
+    "hint": "每次打开深度画面都放一遍，点一下屏幕任意处可以直接跳过。",
+    "default": true
+  },
+  "boot_speed": {
+    "type": "string",
+    "description": "面板｜开机动画速度",
+    "hint": "slow / normal / short 三档。normal 整套 12.0 秒放完（标题 6.0s、快感条 7.07/7.16s、清空 7.53s、内射 7.61s）；short ×0.56 约 6.7 秒，slow ×1.33 约 16 秒。",
+    "default": "normal"
+  },
+  "bond_replay": {
+    "type": "bool",
+    "description": "面板｜每次打开都重走羁绊引导",
+    "hint": "调试用。开启后不管有没有完成过，每次打开面板都会先走一遍「羁绊」引导；正式发给群友前记得关掉",
+    "default": false
+  },
+  "wish_page": {
+    "type": "bool",
+    "default": true,
+    "description": "面板｜许愿页面",
+    "hint": "关闭后深水区面板里的「许愿」入口点不开，只提示已关闭；已经许下的愿照旧在后台按水位兑现，不会丢。"
+  },
+  "persona_on": {
+    "type": "bool",
+    "default": false,
+    "description": "人格｜人格卡初始开关（两边共用）",
+    "hint": "只当初始值用。页面里私聊、群聊各有一个开关，点过之后以页面为准。"
+  },
+  "persona_ids": {
+    "type": "string",
+    "default": "",
+    "description": "人格｜人格使用权",
+    "hint": "填 QQ 号，逗号分隔。空着就不生效。面板里也能改，面板改的优先。"
+  },
+  "persona_bucket": {
+    "type": "bool",
+    "default": true,
+    "description": "人格｜人格卡各存一份历史",
+    "hint": "默认开。每张卡单独存对话，换卡只换自己那份，旧卡的口气不会流进来。关掉就退回只剔短回复的老办法。"
+  },
+  "persona_ref": {
+    "type": "bool",
+    "default": false,
+    "description": "人格｜附几轮旧对话当参考",
+    "hint": "默认关。开着会占上下文，口交模式自动不出。"
   }
 }

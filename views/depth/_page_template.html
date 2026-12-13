@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>鱼之窟 · 凝结面板</title>
+<title>鱼之窟 · 受孕面板</title>
 <script src="/api/plugin/page/bridge-sdk.js"></script>
 <style>
   :root {
@@ -351,9 +351,9 @@ input[type=number],input[type=text]{background:rgba(8,12,26,.9);color:#cfe0ff;
 <body>
 <div class="wrap">
   <div class="topbar">
-    <h1>鱼之窟 · 凝结面板<span class="ver" id="ver"></span></h1>
-    <a class="preglink" id="preglink" href="#">凝期</a>
-    <a class="preglink" id="kidslink" href="#">汐灵</a>
+    <h1>鱼之窟 · 受孕面板<span class="ver" id="ver"></span></h1>
+    <a class="preglink" id="preglink" href="#">孕期</a>
+    <a class="preglink" id="kidslink" href="#">子嗣</a>
   </div>
   <div class="card">
     <div class="stage">
@@ -375,7 +375,7 @@ input[type=number],input[type=text]{background:rgba(8,12,26,.9);color:#cfe0ff;
                     stroke="#ff9d86" stroke-width="2" stroke-dasharray="4 4" />
             <circle cx="449" cy="639" r="4" fill="#ff9d86" />
             <line x1="434" y1="615" x2="392" y2="615" stroke="#ff9d86" stroke-width="1.2" opacity=".7" />
-            <text x="326" y="646" font-size="20" font-weight="700" fill="#ffffff" opacity="0.95" letter-spacing="1">鱼芯 35</text>
+            <text x="326" y="646" font-size="20" font-weight="700" fill="#ffffff" opacity="0.95" letter-spacing="1">G点 35</text>
           </g>
 
           <g id="marker">
@@ -404,33 +404,33 @@ input[type=number],input[type=text]{background:rgba(8,12,26,.9);color:#cfe0ff;
     </div>
 
     <div class="readout"><span id="num">--</span><span id="part">未设</span></div>
-    <div id="desc">0 是表层，100 是束点</div>
-    <div class="fillbar" id="fillbar"><span class="lbl2">倾入</span><span class="cnt" id="fillcnt">0/6</span></div>
+    <div id="desc">0 是外阴，100 是宫口</div>
+    <div class="fillbar" id="fillbar"><span class="lbl2">射精</span><span class="cnt" id="fillcnt">0/6</span></div>
 
     <div class="ctrl">
       <div class="presets" id="presets"></div>
 
       <div class="row2">
-        <button id="thrust">律动机芯</button>
-        <button id="ejac">倾入</button>
+        <button id="thrust">自动抽插</button>
+        <button id="ejac">射精</button>
       </div>
 
       <div class="react">
-        <label class="sw"><input type="checkbox" id="reacton" /><span>律动机芯触发反应</span></label>
+        <label class="sw"><input type="checkbox" id="reacton" /><span>自动抽插触发反应</span></label>
         <span class="sec">每 <input id="reactsec" type="number" min="3" max="120" step="1" value="10" /> 秒</span>
       </div>
 
       <div class="opts" id="opts">
-        <label>摆幅 <span id="ampv">30</span><input id="amp" type="range" min="1" max="120" step="1" value="30" /></label>
+        <label>幅度 <span id="ampv">30</span><input id="amp" type="range" min="1" max="120" step="1" value="30" /></label>
         <label>速度 <span id="hzv">0.50</span><input id="hz" type="range" min="5" max="150" step="5" value="50" /></label>
       </div>
 
             <div class="tgts">
         <div class="hdr"><span>推送目标</span><span id="tgtcount"></span></div>
-        <textarea id="tgbox" rows="2" placeholder="一行一个：1129256136  或  p:714109108"></textarea>
+        <textarea id="tgbox" rows="2" placeholder="一行一个：123456789  或  p:123456"></textarea>
         <div class="row">
           <button id="tgsave">保存目标</button>
-          <span class="hint" id="tghint">没填就按老规矩：只推私聊</span>
+          <span class="hint" id="tghint">没填就默认只推私聊</span>
         </div>
       </div>
 
@@ -444,8 +444,8 @@ const API_GET = "/get", API_SET = "/set", API_CLEAR = "/clear", API_TGT = "/targ
       API_THRUST = "/thrust", API_EJAC = "/ejaculate", API_REACT = "/react";
 const MAXV = 120;
 let BANDS = [
-  [0, 0, "表层", "还在表面"], [1, 9, "扉前", "停在门口"], [10, 10, "扉前", "刚过扉前"], [11, 30, "扉前", "往里一段"], [31, 34, "扉前", "贴近鱼芯"], [35, 35, "鱼芯", "一碰就颤"], [36, 49, "扉前", "过了鱼芯"], [50, 50, "腹地", "正好一半"], [51, 64, "内里", "过半"], [65, 65, "内里", "中段"], [66, 79, "内里", "再往里就贴到末端"], [80, 80, "隐未", "距束点差一点"], [81, 89, "内里", "越走越深"], [90, 90, "束点", "贴到束点"], [91, 99, "束点", "差一点碰到束点"], [100, 100, "束点", "触到束点，未进入"], [101, 109, "束点", "越过束点"], [110, 110, "狭径", "最细的一段，收着"], [111, 118, "狭径", "收得很紧"], [119, 120, "极处", "极处"]];
-const PRESETS = [[0, "表层"], [10, "扉前"], [35, "鱼芯"], [50, "腹地"], [65, "内里"], [80, "隐未"], [100, "束点"], [110, "狭径"], [120, "极处"]];
+  [0, 0, "外阴", "贴在小穴外面"], [1, 9, "阴道口", "停在阴道口"], [10, 10, "阴道口", "刚顶开"], [11, 30, "阴道口", "龟头进去一段"], [31, 34, "内壁", "贴近G点"], [35, 35, "G点", "一碰就颤"], [36, 49, "内壁", "过了G点"], [50, 50, "阴道中段", "正好一半"], [51, 64, "阴道深处", "过半"], [65, 65, "阴道深处", "中段"], [66, 79, "阴道尽头", "再往里就到尽头"], [80, 80, "顶点", "贴着宫口"], [81, 89, "阴道深处", "越插越深"], [90, 90, "宫口", "贴到宫口"], [91, 99, "宫口", "压着磨"], [100, 100, "宫口", "顶住宫口"], [101, 109, "宫口", "顶开一道缝"], [110, 110, "宫颈", "最细的一段"], [111, 118, "宫颈", "箍得很紧"], [119, 120, "子宫", "进到子宫"]];
+const PRESETS = [[0, "外阴"], [10, "阴道口"], [35, "G点"], [50, "阴道中段"], [65, "阴道深处"], [80, "顶点"], [100, "宫口"], [110, "宫颈"], [120, "子宫"]];
 const SEG = [[0, 762], [10, 742], [35, 639], [50, 586], [90, 447], [100, 410], [110, 391], [112, 387], [120, 372]];
 const XS = [[120, 451], [230, 451], [296, 452], [322.6, 453.4], [400.3, 451.5], [473.0, 447.6],
             [545.8, 447.8], [618.6, 449.0], [691.4, 450.0], [740, 449.8], [762, 449.7]];
@@ -456,7 +456,7 @@ const $ = (id) => document.getElementById(id);
 function fail(e) {
   const msg = "没连上：" + (e && (e.message || e) || "接口没回");
   const el = $("status") || $("kstatus");
-  if (el) el.textContent = msg; else console.warn("[凝结面板]", msg);
+  if (el) el.textContent = msg; else console.warn("[受孕面板]", msg);
 }
 const rail = $("rail");
 let curVal = 0, thrustOn = false, pollTimer = null, writeTimer = null;
@@ -530,7 +530,7 @@ function paint(v) {
 function setThrustUI(on) {
   thrustOn = on;
   $("thrust").classList.toggle("on", on);
-  $("thrust").textContent = on ? "律动中 · 点停" : "律动机芯";
+  $("thrust").textContent = on ? "抽插中 · 点停" : "自动抽插";
   $("opts").classList.toggle("show", on);
 }
 
@@ -539,7 +539,7 @@ function frame() {
     // 相位接后端：phEl 是后端此刻已跑秒数，phSync 是收到它的本地时刻
     const t = phEl + (performance.now() / 1000 - phSync);
     const ph = (thrust.hz * t) % 1;
-    // 下沉(0→0.5)平方加速：先慢后快；上浮(0.5→1)反向平方：先快后慢
+    // 推进段(0→0.5)平方加速：先慢后快；回升段(0.5→1)反向平方：先快后慢
     const w = ph < 0.5 ? (2 * ph) * (2 * ph) : (1 - (ph - 0.5) * 2) * (1 - (ph - 0.5) * 2);
     paint(thrust.center + thrust.amp * (2 * w - 1));
   }
@@ -558,7 +558,7 @@ async function api(endpoint, method, body) {
 
 function applyStatus(d) {
   if (!d) return;
-  // 刻度表和预设以后端为准，页面不再各存一份
+  // 数值表和预设以后端为准，页面不再各存一份
   if (Array.isArray(d.bands) && d.bands.length >= 2) BANDS = d.bands;
   if (Array.isArray(d.presets) && d.presets.length) { PRESETS.length = 0; d.presets.forEach((x) => PRESETS.push(x)); buildPresets(PRESETS); }
   if (d.ver) $("ver").textContent = "v" + d.ver;
@@ -607,7 +607,7 @@ function schedulePoll() {
     try { applyStatus(await api(API_GET, "GET")); }
     catch (e) { $("status").textContent = "没连上：" + (e.message || e); }
     schedulePoll();
-  }, thrustOn ? 800 : 5000);   // 律动在跑时跟手一点
+  }, thrustOn ? 800 : 5000);   // 抽插在跑时跟手一点
 }
 
 // ---------- 竖条拖动 ----------
@@ -646,14 +646,14 @@ rail.addEventListener("pointermove", (e) => {
   rail.addEventListener(ev, () => { dragging = false; })
 );
 
-// 倾入六格
+// 射精六股
 
 [...Array(FILL_MAX)].forEach(() => {
   const i = document.createElement("i");
   $("fillbar").appendChild(i);
 });
 
-// 刻度小线
+// 数值小线
 (function buildMarks() {
   const box = $("rmarks");
   RAIL_MARKS.forEach((m) => {
@@ -687,7 +687,7 @@ function buildPresets(list) {
 }
 buildPresets(PRESETS);
 
-// ---------- 律动 ----------
+// ---------- 抽插 ----------
 $("amp").addEventListener("input", () => { $("ampv").textContent = $("amp").value; restartThrust(); });
 $("hz").addEventListener("input", () => {
   $("hzv").textContent = (Number($("hz").value) / 100).toFixed(2);
@@ -710,11 +710,11 @@ $("thrust").onclick = async () => {
       on: next, center: curVal, amp: Number($("amp").value), hz: Number($("hz").value) / 100,
     });
     applyStatus(d);
-    $("status").textContent = next ? "在律动" : "停下了";
+    $("status").textContent = next ? "在抽插" : "停下了";
   } catch (e) { $("status").textContent = "没连上：" + (e.message || e); }
 };
 
-// ---------- 倾入 ----------
+// ---------- 射精 ----------
 $("ejac").onclick = async () => {
   try {
     const d = await api(API_EJAC, "POST", { value: curVal });
@@ -723,11 +723,11 @@ $("ejac").onclick = async () => {
     showEjac(curVal, true);
     if (d && d.fill) paintFill(d.fill.count);
     $("ejac").classList.add("on");
-    $("status").textContent = "倾入在 " + curVal + " 了";
+    $("status").textContent = "射精在 " + curVal + " 了";
   } catch (e) { $("status").textContent = "没连上：" + (e.message || e); }
 };
 
-// ---------- 律动机芯触发反应 ----------
+// ---------- 自动抽插触发反应 ----------
 async function saveReact() {
   const sec = Math.max(3, Math.min(300, parseInt($("reactsec").value || "10", 10) || 10));
   $("reactsec").value = sec;
@@ -743,7 +743,7 @@ $("clear").onclick = async () => {
   paintUnset();
   $("fillcnt").textContent = "0/6"; paintFill(0);
   $("status").textContent = "已清空";
-  $("desc").textContent = "0 是表层，100 是束点";
+  $("desc").textContent = "0 是外阴，100 是宫口";
   $("ejacmark").style.display = "none";
   paintFill(0);
   $("ejac").classList.remove("on");
@@ -758,7 +758,7 @@ function applyTargets(d) {
   if (d.raw !== undefined && document.activeElement !== $("tgbox")) $("tgbox").value = d.raw || "";
   const list = d.resolved || [];
   $("tgtcount").textContent = list.length ? list.length + " 个" : "";
-  $("tghint").textContent = list.length ? "生效：" + list.join(" 、 ") : "没填就按老规矩：只推私聊";
+  $("tghint").textContent = list.length ? "生效：" + list.join(" 、 ") : "没填就默认只推私聊";
 }
 async function loadTargets() { try { applyTargets(await api(API_TGT, "GET")); } catch (e) { fail(e); } }
 $("tgsave").onclick = async () => {
@@ -795,29 +795,29 @@ setInterval(function(){
   <div class="pvwrap">
     <div class="pvhead">
       <a id="pregback" class="pvround" href="#">返回</a>
-      <span class="pvt pvt-big">鱼之窟 · 凝期</span>
-      <a id="pvkids" class="pvround" href="#">汐灵</a>
+      <span class="pvt pvt-big">鱼之窟 · 孕期</span>
+      <a id="pvkids" class="pvround" href="#">子嗣</a>
     </div>
     <div class="pvcard">
-      <div class="pvhero"><span id="pvday">—</span><span id="pvunit">凝天</span><span id="pvstage">未凝</span></div>
+      <div class="pvhero"><span id="pvday">—</span><span id="pvunit">天</span><span id="pvstage">未孕</span></div>
       <div id="pvsub" class="pvsub"></div>
       <div id="pvbar" class="pvbar"></div>
       <div class="pvprog"><i id="pvprogi"></i><b id="pvprogt"></b></div>
       <div id="pvchips" class="pvchips"></div>
-      <div id="pvnote" class="pvnote">选一段，看那时候能沉到哪。</div>
+      <div id="pvnote" class="pvnote">选一段，看那时候能插到哪。</div>
     </div>
     <div class="pvcard">
       <div class="pvfig" id="pvFig">
         <div class="pvdanger" id="pvDanger"></div>
       </div>
-      <div class="pvwarn" id="pvwarn">还没凝生，图上只标着各阶段的安全线。</div>
+      <div class="pvwarn" id="pvwarn">还没受孕，图上只标着各阶段的安全线。</div>
     </div>
     <div class="pvcard"><div id="pvrecs"></div></div>
     <div class="pvcard" id="pvlosscard" style="display:none">
       <div id="pvloss"></div>
     </div>
     <div class="pvcard">
-      <button id="pregwipe" class="pregwipe">清空所有凝生状态</button>
+      <button id="pregwipe" class="pregwipe">清空所有受孕状态</button>
       <div class="pvwipehint">清掉就没了，没有反悔机会。</div>
     </div>
   </div>
@@ -825,7 +825,7 @@ setInterval(function(){
 
 <div id="kidsView" class="kvw">
   <div class="kvwrap">
-    <div class="kvhead"><a id="kidsback" class="kvround" href="#">返回</a><span class="kvt kvt-big">鱼之窟 · 汐灵</span></div>
+    <div class="kvhead"><a id="kidsback" class="kvround" href="#">返回</a><span class="kvt kvt-big">鱼之窟 · 子嗣</span></div>
     <div id="kidslist"></div>
   </div>
 </div>
@@ -861,7 +861,7 @@ function kidCard(k){
     <div class="ktop">${avHtml(k)}
       <div class="kinfo">
         <div class="kname">${k.name || "还没起名"}<span class="ktag">${k.gender==="f"?"女":"男"} · 第 ${k.day} 天</span></div>
-        <div class="kmeta">${fmtDay(k.born)} 凝成 · ${k.age} · ${k.stage} · 共 ${k.total} 条</div>
+        <div class="kmeta">${fmtDay(k.born)} 怀上 · ${k.age} · ${k.stage} · 共 ${k.total} 条</div>
       </div>
     </div>
     <div class="kreclist">${recs || '<div class="kvempty">还没记录。</div>'}</div>
@@ -874,7 +874,7 @@ function kidCard(k){
 }
 function kidsHtml(list, manual){
   const add = manual === false ? "" : `<div class="krow"><button class="kbtn${(list&&list.length)?" ghost":""}" id="kidnew">先添一个</button></div>`;
-  if(!list || !list.length) return `<div class="kvempty">还没有汐灵。等凝成了，这里会有名字和天数。</div>` + add;
+  if(!list || !list.length) return `<div class="kvempty">还没有子嗣。等怀上了，这里会有名字和天数。</div>` + add;
   return list.map(kidCard).join("") + add;
 }
 async function loadKids(){
@@ -893,7 +893,7 @@ function kidHead(k){
   return `<div class="kcard"><div class="ktop">${avHtml(k)}
       <div class="kinfo">
         <div class="kname">${k.name || "还没起名"}<span class="ktag">${k.gender==="f"?"女":"男"} · 第 ${k.day} 天</span></div>
-        <div class="kmeta">${fmtDay(k.born)} 凝成 · ${k.age} · ${k.stage} · 共 ${k.total} 条</div>
+        <div class="kmeta">${fmtDay(k.born)} 怀上 · ${k.age} · ${k.stage} · 共 ${k.total} 条</div>
       </div>
     </div></div>`;
 }
@@ -915,7 +915,7 @@ async function openKidDetail(k){
     const more = r.records || [];
     kidOffset += more.length;
     $("klife").insertAdjacentHTML("beforeend", more.map(recLine).join(""));
-    b.textContent = more.length ? "再看一页" : "到头了";
+    b.textContent = more.length ? "再看一页" : "翻到底了";
     b.disabled = !more.length;
   };
 }
@@ -1002,7 +1002,7 @@ function kConfirm(title, sub, onOk, swap){
   });
 }
 function delKid(k){
-  kConfirm("是否删除汐灵？", `${k.name || "还没起名"} 会从档案里彻底消失，删了找不回来。`, () => {
+  kConfirm("是否删除子嗣？", `${k.name || "还没起名"} 会从档案里彻底消失，删了找不回来。`, () => {
     kConfirm("你确定吗？", "过了这一步，没有撤销。", async () => {
       try { await api(API_KID_DEL, "POST", { id: k.id }); } catch(e) {}
       await loadKids();
@@ -1021,7 +1021,7 @@ async function editKid(k){
   });
 }
 async function newKid(){
-  kModal("添一个汐灵", [
+  kModal("添一个子嗣", [
     { key: "name", label: "名字", ph: "可以不填" },
     { key: "gender", label: "性别：f 女 / m 男，留空随机", ph: "" },
   ], async (v) => {
@@ -1058,11 +1058,11 @@ $("pvkids").onclick = (e) => { e.preventDefault(); openKids(); };
 
 const PV = (() => {
   const ST = [
-    {n:"初凝", d:"1-8", cap:null, noMark:true, txt:"刚起头，表面还是平的，一切照旧。"},
-    {n:"初凝后段", d:"9-16", cap:null, txt:"表面起了细纹，人容易发沉。"},
-    {n:"中凝", d:"17-24", cap:99, txt:"表面鼓起来，最深到束点前就停。"},
-    {n:"中凝后段", d:"25-32", cap:70, txt:"只到腹地，再往里就发紧。"},
-    {n:"末凝", d:"33-40", cap:50, txt:"只到一半，动作要轻。"},
+    {n:"孕初", d:"1-8", cap:null, noMark:true, txt:"刚怀上，阴道里还摸不出变化，一切照旧。"},
+    {n:"孕初后段", d:"9-16", cap:null, txt:"阴道里开始发涨，人容易发软。"},
+    {n:"孕中", d:"17-24", cap:99, txt:"小腹鼓起来，最深顶到宫口就停。"},
+    {n:"孕中后段", d:"25-32", cap:70, txt:"只插得进阴道中段，再往里就发紧。"},
+    {n:"孕末", d:"33-40", cap:50, txt:"只插得进一半，动作要轻。"},
   ];
   const CAPS = [120, 99, 70, 50];
   function marks(cur, noMark){
@@ -1079,7 +1079,7 @@ const PV = (() => {
         document.querySelectorAll("#pvchips div").forEach(x => x.classList.remove("now"));
         el.classList.add("now");
         marks(s.cap, s.noMark);
-        $("pvnote").textContent = s.cap ? `${s.txt} 这一阶段最深 ${s.cap}。` : `${s.txt} 这一段没有上限，能沉到深处 120。`;
+        $("pvnote").textContent = s.cap ? `${s.txt} 这一阶段最深 ${s.cap}。` : `${s.txt} 这一段没有上限，能插到深处 120。`;
       };
     });
   }
@@ -1111,15 +1111,15 @@ const PV = (() => {
       $("pvstage").textContent = preg.stage;
       const left = (typeof preg.left === "number") ? preg.left : null;
       $("pvsub").textContent = (preg.note || "") + (left !== null && left >= 1 && left <= 8 ? ` 还剩 ${left} 天到期。` : (left !== null && left <= 0 ? " 就这一两天。" : ""));
-      $("pvnote").textContent = s.cap ? `${s.txt} 这一阶段最深 ${s.cap}。` : `${s.txt} 这一段没有上限，能沉到深处 120。`;
+      $("pvnote").textContent = s.cap ? `${s.txt} 这一阶段最深 ${s.cap}。` : `${s.txt} 这一段没有上限，能插到深处 120。`;
       chips({n: preg.stage});
       marks(s.cap, s.noMark);
     } else {
       $("pvday").textContent = "—";
-      $("pvunit").textContent = "凝天";
-      $("pvstage").textContent = "未凝";
-      $("pvsub").textContent = cyc ? `今天第 ${cyc.day} 天，一轮 ${cyc.len} 天。` : "还没有记录。先记一次潮汐，才知道什么时候容易有。";
-      $("pvnote").textContent = "选一段，看那时候能沉到哪。";
+      $("pvunit").textContent = "天";
+      $("pvstage").textContent = "未孕";
+      $("pvsub").textContent = cyc ? `今天第 ${cyc.day} 天，一轮 ${cyc.len} 天。` : "还没有记录。先记一次月经，才知道什么时候容易有。";
+      $("pvnote").textContent = "选一段，看那时候能插到哪。";
       chips(null);
       marks(null, true);
     }
@@ -1129,7 +1129,7 @@ const PV = (() => {
       if (losts.length) {
         lc.style.display = "";
         lb.innerHTML = losts.slice().reverse().map(x =>
-          `<div class="pvrec lost"><span class="d">${x.date||""} ${x.time||""}</span><span class="g">${x.gender||""}</span><span>凝 ${x.day||"?"} 天 · ${x.stage||""}没留住</span></div>`
+          `<div class="pvrec lost"><span class="d">${x.date||""} ${x.time||""}</span><span class="g">${x.gender||""}</span><span>怀孕 ${x.day||"?"} 天 · ${x.stage||""}流产了</span></div>`
         ).join("");
       } else {
         lc.style.display = "none";
@@ -1137,8 +1137,8 @@ const PV = (() => {
       }
     }
     $("pvrecs").innerHTML = births.length
-      ? births.slice().reverse().map(b => `<div class="pvrec"><span class="d">${b.date||""} ${b.time||""}</span><span>${b.full?"期满，凝成了":"没留住"}</span></div>`).join("")
-      : `<div class="pvempty">还没有凝生记录。</div>`;
+      ? births.slice().reverse().map(b => `<div class="pvrec"><span class="d">${b.date||""} ${b.time||""}</span><span>${b.full?"足月，怀上了":"流产了"}</span></div>`).join("")
+      : `<div class="pvempty">还没有受孕记录。</div>`;
   }
   marks(null, true);
   return { open: async () => {
