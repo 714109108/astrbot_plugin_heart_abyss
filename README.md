@@ -2,7 +2,7 @@
 
 给 Agent 装的一副身体坐标。把抽插状态每轮送进上下文，Agent 实时做出反应；口交另有一套口腔坐标。含月经周期、怀上子嗣、子嗣一生，以及自动配图。
 
-当前版本 v0.11.4。
+当前版本 v0.11.5。
 
 ## 安装
 
@@ -166,7 +166,7 @@ clear 版包里一张图都不带：`images/` 和 `views/` 下的 webp、png、j
 `install_check.py` 也可以单独对着任何一个 zip 跑：
 
 ```bash
-python tools/install_check.py heart_abyss_v0.11.4_clear.zip
+python tools/install_check.py heart_abyss_v0.11.5_clear.zip
 ```
 
 打包脚本自带验收：clear 包里只要出现 `.dat`、`.webp`、`.jpg`、`.png` 就删包报错，blob 必须能解开、张数对、十三档齐；full 包里内置图必须够数。打包记录写在 `tools/out/pack_log.jsonl`，带 sha256。
